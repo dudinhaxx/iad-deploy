@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAD — Instituto de Aperfeiçoamento do Direito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --imperial: #1B3A2F;
+      --champagne: #B8965A;
+      --ivory: #F4EFE6;
+      --pergaminho: #ECE4D4;
+      --ink: #0E1A14;
+      --patina: #3E5A4C;
+      --bordeaux: #5A1A1F;
+    }
+
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Fraunces', serif; background: var(--ivory); color: var(--ink); overflow-x: hidden; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    em { font-style: italic; }
+    strong { font-weight: 700; }
+
+    /* ── BRAND CLASSES ─────────────────────────────────────── */
+    .kicker {
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: block;
+      line-height: 1.4;
+    }
+    .label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .caption {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    /* ── STICKY NAV ─────────────────────────────────────────── */
+    #site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      gap: 40px;
+      border-bottom: 1px solid rgba(184,150,90,0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--imperial);
+      transition: transform 280ms ease;
+    }
+    #site-nav.nav-hidden { transform: translateY(-100%); }
+
+    .logo-horizontal {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+    .logo-horizontal .iad {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      font-variation-settings: "opsz" 144;
+    }
+    .logo-horizontal .div-line {
+      display: inline-block;
+      width: 1px;
+      height: 16px;
+      opacity: 0.7;
+    }
+    .logo-horizontal .year {
+      font-family: 'Fraunces', serif;
+      font-weight: 600;
+      font-size: 8px;
+      letter-spacing: 0.36em;
+      line-height: 1;
+      font-variation-settings: "opsz" 24;
+    }
+
+    .nav-links {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+    .nav-links a {
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      opacity: 0.78;
+      white-space: nowrap;
+      transition: opacity 200ms;
+      cursor: pointer;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .btn-nav-cta {
+      flex-shrink: 0;
+      background: var(--champagne);
+      color: var(--imperial);
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    #hero { background: var(--imperial); color: var(--ivory); }
+
+    .hero-inner {
+      position: relative;
+      padding: 128px 48px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 40px;
+      background:
+        radial-gradient(ellipse at 15% 20%, rgba(184,150,90,0.18), transparent 55%),
+        radial-gradient(ellipse at 85% 90%, rgba(184,150,90,0.10), transparent 60%);
+    }
+    .hero-text {
+      grid-column: span 8;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .hero-seal {
+      grid-column: span 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; }
+    .hero-h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(44px, 5.6vw, 84px);
+      line-height: 1.04;
+      letter-spacing: -0.005em;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+    .hero-h1 em { color: var(--champagne); font-weight: 500; }
+    .hero-p {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 560px;
+      color: var(--ivory);
+      opacity: 0.9;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+
+    /* ── BUTTONS ─────────────────────────────────────────────── */
+    .btn-champagne {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--champagne);
+      color: var(--imperial);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-outline-champagne {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 1px solid var(--champagne);
+      color: var(--champagne);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: none;
+      cursor: pointer;
+    }
+    .btn-imperial {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--imperial);
+      color: var(--champagne);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-outline-imperial {
+      display: inline-block;
+      padding: 12px 28px;
+      border: 1px solid var(--imperial);
+      color: var(--imperial);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      background: none;
+      cursor: pointer;
+    }
+
+    /* ── INTRO ───────────────────────────────────────────────── */
+    #iad-instituto {
+      background: var(--ivory);
+      color: var(--ink);
+      padding: 112px 48px;
+      scroll-margin-top: 80px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+    }
+    .intro-left { grid-column: span 4; }
+    .intro-right { grid-column: span 8; display: flex; flex-direction: column; gap: 24px; }
+    .intro-h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 44px;
+      line-height: 1.1;
+      color: var(--imperial);
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .intro-lead {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      line-height: 1.55;
+      color: var(--imperial);
+      font-weight: 400;
+    }
+    .intro-body {
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(27,58,47,0.15);
+    }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 44px;
+      color: var(--imperial);
+      line-height: 1;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* ── FRENTES ─────────────────────────────────────────────── */
+    #iad-frentes {
+      background: var(--imperial);
+      color: var(--ivory);
+      padding: 112px 48px;
+      scroll-margin-top: 80px;
+    }
+    .frentes-header {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      margin-bottom: 64px;
+      align-items: end;
+    }
+    .frentes-title-col { grid-column: span 5; }
+    .frentes-text-col { grid-column: span 7; }
+    .frentes-h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 500;
+      color: var(--ivory);
+      margin-top: 16px;
+    }
+    .frentes-h2 em { color: var(--champagne); font-style: italic; }
+    .frentes-p {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ivory);
+      opacity: 0.9;
+      max-width: 620px;
+    }
+    .frentes-p em { color: var(--champagne); font-style: italic; opacity: 1; }
+    .frentes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(184,150,90,0.3);
+    }
+    .frente-card {
+      background: var(--imperial);
+      color: var(--ivory);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .frente-eyebrow { display: flex; align-items: center; gap: 12px; }
+    .frente-h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+    .frente-p {
+      font-family: 'Fraunces', serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ivory);
+      opacity: 0.85;
+    }
+    .frente-link {
+      display: inline-block;
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-top: 16px;
+    }
+
+    /* ── ENCONTROS ───────────────────────────────────────────── */
+    #iad-encontros {
+      background: var(--ivory);
+      color: var(--imperial);
+      padding: 112px 48px;
+      scroll-margin-top: 80px;
+    }
+    .encontros-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 48px;
+      align-items: center;
+    }
+    .encontros-left { grid-column: span 6; }
+    .encontros-right { grid-column: span 6; }
+    .encontros-h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .encontros-p {
+      font-family: 'Fraunces', serif;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--ink);
+      max-width: 520px;
+      margin-top: 24px;
+    }
+    .encontros-p-minor {
+      font-family: 'Fraunces', serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--patina);
+      max-width: 520px;
+      margin-top: 16px;
+    }
+
+    /* Event card */
+    .event-card {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      background: var(--imperial);
+      color: var(--ivory);
+      border: 1px solid var(--champagne);
+    }
+    .event-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .badge-bordeaux {
+      background: var(--bordeaux);
+      color: var(--ivory);
+      padding: 4px 10px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .event-divider { height: 1px; background: var(--champagne); opacity: 0.5; }
+    .event-title {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 500;
+      margin-top: 8px;
+    }
+    .program-list {
+      font-family: 'Fraunces', serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ivory);
+      margin-top: 12px;
+    }
+    .program-item {
+      display: flex;
+      gap: 16px;
+      padding: 8px 0;
+      border-bottom: 1px dashed rgba(184,150,90,0.35);
+    }
+    .program-item:last-child { border-bottom: none; }
+    .program-time {
+      color: var(--champagne);
+      font-family: 'Manrope', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      min-width: 110px;
+      padding-top: 2px;
+    }
+    .event-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-top: 8px;
+    }
+    .event-field-label {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 500;
+    }
+    .event-field-val {
+      font-family: 'Fraunces', serif;
+      margin-top: 4px;
+      color: var(--ivory);
+    }
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ticket-item { padding: 12px; border: 1px solid var(--champagne); }
+    .ticket-price {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      margin-top: 4px;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+    .event-footer-bar { display: flex; align-items: center; justify-content: space-between; }
+    .rubrica {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 22px;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+    }
+    .rubrica div + div { margin-top: 2px; }
+
+    /* ── CTA ─────────────────────────────────────────────────── */
+    #iad-associados {
+      background: var(--champagne);
+      color: var(--imperial);
+      padding: 112px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 24px;
+      scroll-margin-top: 80px;
+    }
+    .cta-h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 500;
+      max-width: 820px;
+    }
+    .cta-p {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--imperial);
+      max-width: 720px;
+    }
+    .cta-p-sm {
+      font-family: 'Fraunces', serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--imperial);
+      max-width: 720px;
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* ── PUBLICAÇÕES ─────────────────────────────────────────── */
+    #iad-publicacoes {
+      background: var(--pergaminho);
+      color: var(--imperial);
+      padding: 112px 48px;
+      scroll-margin-top: 80px;
+    }
+    .pub-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .pub-h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 48px;
+      line-height: 1.05;
+      font-weight: 500;
+      margin-top: 16px;
+    }
+    .pub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .pub-card {
+      position: relative;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: var(--ivory);
+      border: 1px solid var(--champagne);
+      min-height: 340px;
+    }
+    .pub-badge {
+      position: absolute;
+      top: -12px;
+      left: 32px;
+      padding: 4px 12px;
+      background: var(--bordeaux);
+      color: var(--ivory);
+      letter-spacing: 0.32em;
+      font-family: 'Manrope', sans-serif;
+      font-size: 9px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .pub-card-top { display: flex; align-items: center; justify-content: space-between; }
+    .pub-num {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--imperial);
+    }
+    .pub-h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      line-height: 1.2;
+      color: var(--imperial);
+      font-weight: 500;
+    }
+    .pub-body {
+      font-family: 'Fraunces', serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+    .pub-link { margin-top: auto; }
+
+    /* ── FOOTER ──────────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--ivory);
+      padding: 64px 48px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 40px;
+    }
+    .footer-brand { grid-column: span 5; display: flex; flex-direction: column; gap: 24px; }
+    .footer-col-3 { grid-column: span 3; }
+    .footer-col-2 { grid-column: span 2; }
+    .footer-nav-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--champagne);
+    }
+    .footer-nav-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .footer-nav-list li {
+      font-family: 'Fraunces', serif;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    .footer-bottom {
+      grid-column: span 12;
+      margin-top: 32px;
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(184,150,90,0.3);
+    }
+
+    /* ── HAMBURGER ──────────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px 0;
+      flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ivory);
+      transition: transform 220ms ease, opacity 180ms ease;
+    }
+    .nav-hamburger.active span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── RESPONSIVE — TABLET ────────────────────────────────── */
+    @media (max-width: 900px) {
+      #site-nav { padding: 18px 24px; gap: 16px; }
+      .nav-links { gap: 20px; }
+      .nav-links a { font-size: 9px; }
+      .btn-nav-cta { display: none; }
+
+      .hero-inner { padding: 72px 24px; gap: 32px; }
+      .hero-text { grid-column: span 12; }
+      .hero-seal { grid-column: span 12; justify-content: center; }
+      #mascote-svg { width: 220px; height: 220px; }
+
+      #iad-instituto, #iad-frentes, #iad-encontros, #iad-associados, #iad-publicacoes { padding: 80px 24px; }
+
+      .intro-left, .intro-right { grid-column: span 12; }
+      .intro-h2 { font-size: 36px; }
+      .frentes-title-col, .frentes-text-col { grid-column: span 12; }
+      .frentes-h2 { font-size: 40px; }
+      .frentes-grid { grid-template-columns: 1fr; }
+      .encontros-left, .encontros-right { grid-column: span 12; }
+      .encontros-h2 { font-size: 40px; }
+      .pub-grid { grid-template-columns: 1fr 1fr; }
+      .cta-h2 { font-size: 40px; }
+
+      footer { padding: 48px 24px; }
+      .footer-brand { grid-column: span 12; align-items: center; text-align: center; }
+      .footer-col-3 { grid-column: span 4; }
+      .footer-col-2 { grid-column: span 4; }
+      #footer-logo-svg { width: 180px; height: 180px; }
+    }
+
+    /* ── RESPONSIVE — MOBILE ────────────────────────────────── */
+    @media (max-width: 600px) {
+      /* Nav */
+      #site-nav { padding: 14px 20px; flex-wrap: wrap; gap: 0; }
+      .nav-hamburger { display: flex; }
+      .btn-nav-cta { display: none; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 8px;
+        margin-top: 10px;
+        border-top: 1px solid rgba(184,150,90,0.2);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        width: 100%;
+        font-size: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(184,150,90,0.1);
+        opacity: 0.85;
+      }
+
+      /* Colapsar todos os grids de 12 colunas para coluna única
+         (gap de 40-48px em 12 col causava overflow horizontal) */
+      .hero-inner,
+      .intro-grid,
+      .frentes-header,
+      .encontros-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .hero-inner { padding: 56px 20px; gap: 32px; }
+      .intro-grid { gap: 24px; }
+      .frentes-header { gap: 20px; margin-bottom: 32px; }
+      .encontros-grid { gap: 32px; }
+      .footer-grid { gap: 24px; }
+
+      /* Resetar spans de coluna para evitar colunas implícitas */
+      .hero-text, .hero-seal,
+      .intro-left, .intro-right,
+      .frentes-title-col, .frentes-text-col,
+      .encontros-left, .encontros-right,
+      .footer-brand, .footer-col-3, .footer-col-2,
+      .footer-bottom { grid-column: auto; }
+
+      /* Hero */
+      .hero-h1 { font-size: clamp(28px, 8vw, 40px); }
+      .hero-p { font-size: 16px; max-width: 100%; }
+      .hero-seal { justify-content: center; }
+      #mascote-svg { width: 200px; height: 200px; }
+      .hero-actions { gap: 12px; }
+
+      /* Seções */
+      #iad-instituto, #iad-frentes, #iad-encontros,
+      #iad-associados, #iad-publicacoes { padding: 64px 20px; }
+
+      /* Intro */
+      .intro-h2 { font-size: 28px; }
+      .intro-lead { font-size: 18px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 20px; }
+      .stat-num { font-size: 36px; }
+
+      /* Frentes */
+      .frentes-h2 { font-size: 28px; }
+      .frentes-p { font-size: 16px; }
+      .frente-card { padding: 28px 20px; }
+      .frente-h3 { font-size: 22px; }
+
+      /* Encontros */
+      .encontros-h2 { font-size: 28px; }
+      .event-card { padding: 24px 20px; gap: 18px; }
+      .event-title { font-size: 20px; }
+      .event-details { grid-template-columns: 1fr; }
+      .tickets-grid { grid-template-columns: 1fr 1fr; }
+      .program-time { min-width: 72px; font-size: 10px; }
+
+      /* CTA */
+      .cta-h2 { font-size: 28px; }
+      .cta-p, .cta-p-sm { font-size: 15px; }
+      .cta-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+      .cta-actions a, .cta-actions button { text-align: center; width: 100%; }
+
+      /* Publicações */
+      .pub-h2 { font-size: 28px; }
+      .pub-grid { grid-template-columns: 1fr; }
+      .pub-card { padding: 28px 20px; min-height: auto; }
+
+      /* Footer */
+      footer { padding: 40px 20px; }
+      #footer-logo-svg { width: 160px; height: 160px; }
+      .footer-bottom { flex-direction: column; gap: 8px; align-items: flex-start; }
+    }
+
+    @media (max-width: 400px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-champagne, .btn-outline-champagne { text-align: center; width: 100%; }
+      .tickets-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ HERO (nav inside for imperial background) ══════════════ -->
+<section id="hero">
+  <nav id="site-nav">
+    <div class="logo-horizontal" style="color:var(--ivory)">
+      <span class="iad">IAD</span>
+      <span class="div-line" style="background:var(--champagne)"></span>
+      <span class="year">MMXXVI</span>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Abrir menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <div class="nav-links">
+      <a href="#iad-instituto">O Instituto</a>
+      <a href="#iad-frentes">Frentes</a>
+      <a href="#iad-encontros">Encontros</a>
+      <a href="#iad-associados">Associe-se</a>
+      <a href="#iad-publicacoes">Publicações</a>
+    </div>
+    <a href="#iad-encontros" class="btn-nav-cta">Sessão Inaugural</a>
+  </nav>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span style="height:1px;width:36px;background:var(--champagne);display:inline-block;flex-shrink:0"></span>
+        <span class="label" style="color:var(--champagne)">Ano MMXXVI · Fundado no Brasil</span>
+      </div>
+      <h1 class="hero-h1">
+        O Direito vive<br>
+        uma <em>inflexão</em>.<br>
+        O IAD existe para<br>
+        dar consequência prática<br>
+        às boas ideias.
+      </h1>
+      <div style="height:1px;background:var(--champagne);width:96px"></div>
+      <p class="hero-p">
+        Um instituto reservado a juristas, instituições e convidados — dedicado
+        a refletir, debater e propor aperfeiçoamentos ao Direito brasileiro e
+        as suas instituições.
+      </p>
+      <div class="hero-actions">
+        <a href="#iad-encontros" class="btn-champagne">Sessão Inaugural do IAD</a>
+        <a href="#iad-associados" class="btn-outline-champagne">Saiba como se associar →</a>
+      </div>
+    </div>
+    <div class="hero-seal">
+      <svg id="mascote-svg" viewBox="0 0 360 360" width="342" height="342" style="display:block;overflow:visible"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INTRO ═══════════════════════════════════════════════════ -->
+<section id="iad-instituto">
+  <div class="intro-grid">
+    <div class="intro-left">
+      <span class="kicker" style="color:var(--champagne)">━ O Instituto</span>
+      <h2 class="intro-h2">
+        Um lugar para<br>
+        <em>pensar o ofício</em><br>
+        em conjunto.
+      </h2>
+      <div style="height:1px;background:var(--champagne);width:64px;margin-top:24px"></div>
+    </div>
+    <div class="intro-right">
+      <p class="intro-lead">
+        O <em>IAD</em> é um instituto dedicado ao aperfeiçoamento do Direito,
+        reunindo diferentes perspectivas para discutir o papel do Direito e de
+        suas instituições jurídicas — especialmente em um contexto em que a
+        atuação dos operadores jurídicos, das instituições e da própria técnica
+        jurídica vem sendo, cada vez mais, objeto de reflexão e debate público.
+      </p>
+      <p class="intro-body">
+        O instituto opera por meio de grupos de trabalho fechados, sessões de
+        escuta e encontros entre seus membros e convidados. A produção que
+        resulta destes espaços é organizada em cadernos, pareceres e
+        recomendações públicas.
+      </p>
+      <div class="stats-grid">
+        <div>
+          <span class="label" style="color:var(--champagne);font-size:9px">I</span>
+          <div class="stat-num">04</div>
+          <span class="caption" style="color:var(--patina);display:block;margin-top:8px">Frentes de trabalho ativas</span>
+        </div>
+        <div>
+          <span class="label" style="color:var(--champagne);font-size:9px">II</span>
+          <div class="stat-num">30</div>
+          <span class="caption" style="color:var(--patina);display:block;margin-top:8px">Vagas abertas para associação · 2026</span>
+        </div>
+        <div>
+          <span class="label" style="color:var(--champagne);font-size:9px">III</span>
+          <div class="stat-num">10</div>
+          <span class="caption" style="color:var(--patina);display:block;margin-top:8px">Sessões previstas · 2026 / 2027</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FRENTES ══════════════════════════════════════════════════ -->
+<section id="iad-frentes">
+  <div class="frentes-header">
+    <div class="frentes-title-col">
+      <span class="kicker" style="color:var(--champagne)">━ Frentes de Trabalho</span>
+      <h2 class="frentes-h2">Pareceres, propostas e <em>recomendações</em>.</h2>
+    </div>
+    <p class="frentes-p frentes-text-col">
+      Cada frente de trabalho do IAD existe com um objetivo claro: gerar
+      propostas de aperfeiçoamento de leis e do funcionamento das
+      instituições, <em>contribuindo com o país</em>.
+      Os documentos produzidos são publicados pelo Instituto e encaminhados
+      às autoridades competentes — sejam elas legislativas, executivas ou
+      judiciárias.
+    </p>
+  </div>
+  <div class="frentes-grid">
+    <article class="frente-card">
+      <div class="frente-eyebrow">
+        <span class="label" style="color:var(--champagne)">Frente I</span>
+        <span style="height:1px;width:24px;background:var(--champagne);display:inline-block"></span>
+      </div>
+      <h3 class="frente-h3">Direito, Inteligência Artificial e o Sistema de Justiça</h3>
+      <p class="frente-p">Os papéis, responsabilidades e limites da técnica jurídica diante dos sistemas de IA e dos grandes modelos de linguagem.</p>
+      <span class="frente-link">Conhecer a frente →</span>
+    </article>
+    <article class="frente-card">
+      <div class="frente-eyebrow">
+        <span class="label" style="color:var(--champagne)">Frente II</span>
+        <span style="height:1px;width:24px;background:var(--champagne);display:inline-block"></span>
+      </div>
+      <h3 class="frente-h3">Estado, Tributação e Direitos dos Contribuintes</h3>
+      <p class="frente-p">A relação entre administração tributária e contribuinte, as garantias do devido processo e o aperfeiçoamento da legislação fiscal.</p>
+      <span class="frente-link">Conhecer a frente →</span>
+    </article>
+    <article class="frente-card">
+      <div class="frente-eyebrow">
+        <span class="label" style="color:var(--champagne)">Frente III</span>
+        <span style="height:1px;width:24px;background:var(--champagne);display:inline-block"></span>
+      </div>
+      <h3 class="frente-h3">Direito Internacional e o novo paradigma da segurança no comércio global</h3>
+      <p class="frente-p">Sanções, compliance internacional e a reconfiguração das cadeias de comércio diante do novo cenário geopolítico.</p>
+      <span class="frente-link">Conhecer a frente →</span>
+    </article>
+    <article class="frente-card">
+      <div class="frente-eyebrow">
+        <span class="label" style="color:var(--champagne)">Frente IV</span>
+        <span style="height:1px;width:24px;background:var(--champagne);display:inline-block"></span>
+      </div>
+      <h3 class="frente-h3">O Esporte e a regulação pelo Direito</h3>
+      <p class="frente-p">Governança esportiva, integridade competitiva e o tratamento jurídico do esporte profissional brasileiro.</p>
+      <span class="frente-link">Conhecer a frente →</span>
+    </article>
+  </div>
+</section>
+
+<!-- ══ ENCONTROS ════════════════════════════════════════════════ -->
+<section id="iad-encontros">
+  <div class="encontros-grid">
+    <div class="encontros-left">
+      <span class="kicker" style="color:var(--champagne)">━ Encontros do Instituto</span>
+      <h2 class="encontros-h2">
+        Encontros que<br>
+        não <em>se repetem</em><br>
+        em registro.
+      </h2>
+      <div style="height:1px;background:var(--champagne);width:64px;margin-top:24px"></div>
+      <p class="encontros-p">
+        O IAD promove <strong>encontros presenciais reservados</strong> entre
+        seus membros e convidados. São ocasiões em que as relações se fortalecem
+        e em que costumam nascer os encaminhamentos de trabalho do Instituto.
+      </p>
+      <p class="encontros-p-minor">
+        As conversas observam a <em>regra de Chatham House</em>: o que é dito
+        pode ser citado, mas não atribuído. Por isso, nenhuma sessão é
+        gravada — o que se diz fica entre quem esteve à mesa.
+      </p>
+    </div>
+    <div class="encontros-right">
+      <div class="event-card">
+        <div class="event-card-top">
+          <span class="label" style="color:var(--champagne)">Sessão inaugural · convite</span>
+          <span class="badge-bordeaux">N.º I</span>
+        </div>
+        <div class="event-divider"></div>
+        <div>
+          <span class="label" style="color:var(--champagne)">Tema</span>
+          <h3 class="event-title">
+            <em>Desafios da Justiça</em> em um mundo em transformação: diálogos com juristas.
+          </h3>
+        </div>
+        <div>
+          <span class="label" style="color:var(--champagne)">Programação · XI de Agosto</span>
+          <ul class="program-list">
+            <li class="program-item">
+              <span class="program-time">18h — 18h40</span>
+              <span>Recepção dos convidados · buffet de boas-vindas</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">18h40 — 19h</span>
+              <span>Sessão solene · abertura pelo Presidente Dr. Marco Polo del Nero</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">19h — 19h30</span>
+              <span>Painel I · A Justiça e a Inteligência Artificial</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">19h30 — 20h</span>
+              <span>Painel II · O novo Direito Internacional</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">20h — 20h30</span>
+              <span>Painel III · O Esporte e o Direito no século XXI</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">20h30 — 21h</span>
+              <span>Painel IV · O Direito em transição — Reforma Tributária</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">21h — 21h20</span>
+              <span>Encerramento dos trabalhos</span>
+            </li>
+            <li class="program-item">
+              <span class="program-time">21h20 — 22h30</span>
+              <span>Coquetel de encerramento</span>
+            </li>
+          </ul>
+        </div>
+        <div class="event-details">
+          <div>
+            <div class="event-field-label">Data</div>
+            <div class="event-field-val" style="font-size:22px;font-weight:500">XI de Agosto · MMXXVI</div>
+          </div>
+          <div>
+            <div class="event-field-label">Local</div>
+            <div class="event-field-val" style="font-size:18px;font-weight:500;line-height:1.35">Iate Clube de Santos — Sede SP</div>
+            <div style="font-family:'Fraunces',serif;font-size:13px;line-height:1.45;color:var(--ivory);opacity:0.85;margin-top:4px">
+              Av. Higienópolis, 18 · Higienópolis<br>São Paulo · SP · 18h às 22h30
+            </div>
+          </div>
+          <div>
+            <div class="event-field-label">Acesso</div>
+            <div class="event-field-val" style="font-size:16px;line-height:1.4">
+              Convidados dos fundadores e por convite. Apenas <strong>30 vagas</strong>.
+            </div>
+          </div>
+          <div>
+            <div class="event-field-label">Registro</div>
+            <div class="event-field-val" style="font-size:22px;font-weight:500">Não gravado</div>
+          </div>
+        </div>
+        <div class="event-divider"></div>
+        <div>
+          <span class="label" style="color:var(--champagne)">Lotes de ingressos</span>
+          <div class="tickets-grid">
+            <div class="ticket-item">
+              <div class="label" style="color:var(--champagne);font-size:9px">1.º lote</div>
+              <div class="ticket-price">R$ 5.800</div>
+            </div>
+            <div class="ticket-item">
+              <div class="label" style="color:var(--champagne);font-size:9px">2.º lote</div>
+              <div class="ticket-price">R$ 7.800</div>
+            </div>
+            <div class="ticket-item">
+              <div class="label" style="color:var(--champagne);font-size:9px">3.º lote</div>
+              <div class="ticket-price">R$ 9.800</div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-champagne" style="align-self:flex-start;margin-top:8px">
+          Informar-se com a secretaria
+        </button>
+        <div class="event-divider"></div>
+        <div class="event-footer-bar">
+          <div class="rubrica" style="color:var(--champagne)">
+            <div>Instituto de Aperfeiçoamento</div>
+            <div>do Direito</div>
+          </div>
+          <span class="label" style="color:var(--champagne)">Ano MMXXVI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══════════════════════════════════════════════════════ -->
+<section id="iad-associados">
+  <span class="label" style="color:var(--imperial)">━ Junte-se a nós · Associe-se ━</span>
+  <h2 class="cta-h2">Qualidade <em>acima</em> da quantidade.</h2>
+  <p class="cta-p">
+    Os interessados podem se associar ao <em>IAD</em> de duas maneiras: por
+    <strong>convite</strong> de um membro fundador ou por meio de um
+    <strong>formulário de manifestação de interesse</strong>, em que o
+    candidato apresenta sua carta de motivação. Em ambos os casos, são
+    analisados o histórico, a trajetória e as aptidões do interessado para
+    contribuir com o Instituto.
+  </p>
+  <p class="cta-p-sm">
+    As candidaturas são examinadas pelo conselho e devem ser
+    <strong>necessariamente aprovadas pelo Presidente</strong>. Para o
+    ano de <strong>2026</strong>, o IAD analisará até <strong>60
+    candidaturas</strong>, com apenas <strong>40 vagas</strong> disponíveis
+    — porque o foco do Instituto é a qualidade acima da quantidade.
+  </p>
+  <p class="cta-p-sm">
+    Todos os participantes da <strong>sessão inaugural</strong> serão
+    convidados a se associar ao IAD <strong>sem custos</strong>. A taxa
+    anual de associação é de <strong>R$ 5.000</strong>.
+  </p>
+  <div class="cta-actions">
+    <button class="btn-imperial">Manifestar interesse</button>
+    <button class="btn-outline-imperial">Contato com o secretariado</button>
+  </div>
+</section>
+
+<!-- ══ PUBLICAÇÕES ══════════════════════════════════════════════ -->
+<section id="iad-publicacoes">
+  <div class="pub-header">
+    <div>
+      <span class="kicker" style="color:var(--champagne)">━ Publicações</span>
+      <h2 class="pub-h2">Cadernos, pareceres<br>e <em>recomendações</em> públicas.</h2>
+    </div>
+    <span style="font-family:'Manrope',sans-serif;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;color:var(--imperial)">
+      Ver biblioteca completa →
+    </span>
+  </div>
+  <div class="pub-grid">
+    <article class="pub-card">
+      <span class="pub-badge">Edição inaugural</span>
+      <div class="pub-card-top">
+        <span class="label" style="color:var(--champagne)">Caderno editorial · 2026</span>
+        <span class="pub-num">01</span>
+      </div>
+      <div style="height:1px;background:var(--champagne);width:48px"></div>
+      <h3 class="pub-h3">Caderno I — Edição inaugural do IAD</h3>
+      <p class="pub-body">Documento produzido a partir das frentes de trabalho do IAD, encaminhado às autoridades competentes.</p>
+      <span class="label pub-link" style="color:var(--imperial)">Ler publicação →</span>
+    </article>
+    <article class="pub-card">
+      <div class="pub-card-top">
+        <span class="label" style="color:var(--champagne)">Parecer público · 2026</span>
+        <span class="pub-num">02</span>
+      </div>
+      <div style="height:1px;background:var(--champagne);width:48px"></div>
+      <h3 class="pub-h3">Parecer sobre a reforma das instituições</h3>
+      <p class="pub-body">Documento produzido a partir das frentes de trabalho do IAD, encaminhado às autoridades competentes.</p>
+      <span class="label pub-link" style="color:var(--imperial)">Ler publicação →</span>
+    </article>
+    <article class="pub-card">
+      <div class="pub-card-top">
+        <span class="label" style="color:var(--champagne)">Recomendações · 2026</span>
+        <span class="pub-num">03</span>
+      </div>
+      <div style="height:1px;background:var(--champagne);width:48px"></div>
+      <h3 class="pub-h3">Recomendações em matéria regulatória</h3>
+      <p class="pub-body">Documento produzido a partir das frentes de trabalho do IAD, encaminhado às autoridades competentes.</p>
+      <span class="label pub-link" style="color:var(--imperial)">Ler publicação →</span>
+    </article>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg id="footer-logo-svg" viewBox="0 0 360 360" width="252" height="252" style="display:block;overflow:visible"></svg>
+      <p class="caption" style="color:var(--ivory);opacity:0.7;max-width:360px">
+        Instituto de Aperfeiçoamento do Direito · fundado no Brasil em 2026.
+        Documento e correspondência reservados aos associados.
+      </p>
+    </div>
+    <div class="footer-col-3">
+      <div class="footer-nav-title">━ Instituto</div>
+      <ul class="footer-nav-list">
+        <li>Sobre o IAD</li>
+        <li>Conselho diretor</li>
+        <li>Frentes de trabalho</li>
+        <li>Associe-se</li>
+      </ul>
+    </div>
+    <div class="footer-col-2">
+      <div class="footer-nav-title">━ Produção</div>
+      <ul class="footer-nav-list">
+        <li>Cadernos</li>
+        <li>Pareceres</li>
+        <li>Recomendações</li>
+        <li>Encontros</li>
+      </ul>
+    </div>
+    <div class="footer-col-2">
+      <div class="footer-nav-title">━ Contato</div>
+      <ul class="footer-nav-list">
+        <li>secretariado@iad.org.br</li>
+        <li>+55 11 0000-0000</li>
+        <li>São Paulo · SP</li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span class="label" style="color:var(--champagne)">© MMXXVI · IAD</span>
+      <span class="label" style="color:var(--champagne);opacity:0.7">Documento reservado · Chatham House</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ── SVG Wreath Builder ──────────────────────────────────────
+  function buildWreath(svgEl, cx, cy, r, color, accent, count, leafRx, leafRy, starRadius, gap) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var halfGap = gap / 2;
+    var splay = 70;
+
+    function arcLeafPairs(startAngle, endAngle, tipTilt) {
+      var leaves = [];
+      for (var i = 0; i < count; i++) {
+        var t = (i + 0.5) / count;
+        var a = startAngle + t * (endAngle - startAngle);
+        var rad = a * Math.PI / 180;
+        var x = cx + r * Math.cos(rad);
+        var y = cy + r * Math.sin(rad);
+        var tangentRot = a + 90 + tipTilt;
+        leaves.push({ x: x, y: y, rot: tangentRot + splay });
+        leaves.push({ x: x, y: y, rot: tangentRot - splay });
+      }
+      return leaves;
+    }
+
+    var tip = -leafRy;
+    var d = 'M 0 ' + tip +
+            ' C ' + leafRx + ' ' + (-leafRy * 0.7) + ' ' + leafRx + ' ' + (-leafRy * 0.3) + ' 0 0' +
+            ' C ' + (-leafRx) + ' ' + (-leafRy * 0.3) + ' ' + (-leafRx) + ' ' + (-leafRy * 0.7) + ' 0 ' + tip +
+            ' Z';
+
+    var leftLeaves  = arcLeafPairs(90, 270 - halfGap,  90);
+    var rightLeaves = arcLeafPairs(90, -90 + halfGap, -90);
+    var allLeaves = leftLeaves.concat(rightLeaves);
+
+    allLeaves.forEach(function(l) {
+      var g = document.createElementNS(ns, 'g');
+      g.setAttribute('transform', 'translate(' + l.x + ' ' + l.y + ') rotate(' + l.rot + ')');
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('fill', color);
+      g.appendChild(path);
+      svgEl.appendChild(g);
+    });
+
+    // Star
+    var starG = document.createElementNS(ns, 'g');
+    starG.setAttribute('transform', 'translate(' + cx + ' ' + (cy - r) + ')');
+    var star = document.createElementNS(ns, 'polygon');
+    var sr = starRadius;
+    star.setAttribute('points', [
+      '0,' + (-sr),
+      (sr * 0.3) + ',' + (-sr * 0.3),
+      sr + ',' + (-sr * 0.3),
+      (sr * 0.42) + ',' + (sr * 0.13),
+      (sr * 0.58) + ',' + sr,
+      '0,' + (sr * 0.44),
+      (-sr * 0.58) + ',' + sr,
+      (-sr * 0.42) + ',' + (sr * 0.13),
+      (-sr) + ',' + (-sr * 0.3),
+      (-sr * 0.3) + ',' + (-sr * 0.3)
+    ].join(' '));
+    star.setAttribute('fill', accent);
+    starG.appendChild(star);
+    svgEl.appendChild(starG);
+  }
+
+  function buildStackedLogo(svgEl, color, accent) {
+    var ns = 'http://www.w3.org/2000/svg';
+    buildWreath(svgEl, 180, 180, 138, color, accent, 22, 2.6, 9, 11, 38);
+
+    // IAD — proporcional à referência do cliente
+    // x=188 compensa letter-spacing opticamente (padrão da identidade)
+    var iad = document.createElementNS(ns, 'text');
+    iad.setAttribute('x', '188');
+    iad.setAttribute('y', '148');
+    iad.setAttribute('text-anchor', 'middle');
+    iad.setAttribute('dominant-baseline', 'central');
+    iad.setAttribute('fill', color);
+    iad.setAttribute('style',
+      "font-family:'Fraunces',serif;" +
+      "font-size:76px;" +
+      "font-weight:500;" +
+      "letter-spacing:0.06em;" +
+      "font-variation-settings:'opsz' 144;"
+    );
+    iad.textContent = 'IAD';
+    svgEl.appendChild(iad);
+
+    // Cursivo 3 linhas — maior e mais abaixo conforme referência do cliente
+    var linhas = ['Instituto de', 'Aperfeiçoamento', 'do Direito'];
+    var yPos   = [207, 232, 257];
+    for (var i = 0; i < linhas.length; i++) {
+      var t = document.createElementNS(ns, 'text');
+      t.setAttribute('x', '180');
+      t.setAttribute('y', String(yPos[i]));
+      t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('dominant-baseline', 'central');
+      t.setAttribute('fill', color);
+      t.setAttribute('style', "font-family:'Pinyon Script',cursive;font-size:26px;");
+      t.textContent = linhas[i];
+      svgEl.appendChild(t);
+    }
+  }
+
+
+  // Hero — coroa + IAD + cursivo (ivory sobre imperial)
+  buildStackedLogo(
+    document.getElementById('mascote-svg'),
+    '#F4EFE6', '#B8965A'
+  );
+
+  // Footer — coroa + IAD + cursivo (ivory sobre ink)
+  buildStackedLogo(
+    document.getElementById('footer-logo-svg'),
+    '#F4EFE6', '#B8965A'
+  );
+
+  // ── Hamburger menu ──────────────────────────────────────────
+  var hamburger = document.getElementById('nav-hamburger');
+  var navLinks = document.querySelector('.nav-links');
+  if (hamburger) {
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+  }
+
+  // ── Sticky nav hide-on-scroll ───────────────────────────────
+  var nav = document.getElementById('site-nav');
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function() {
+    var y = window.scrollY;
+    if (y > lastY && y > 80) {
+      nav.classList.add('nav-hidden');
+    } else {
+      nav.classList.remove('nav-hidden');
+    }
+    lastY = y;
+  }, { passive: true });
+</script>
+</body>
+</html>
